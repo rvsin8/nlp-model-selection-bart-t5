@@ -1,3 +1,5 @@
+> **Current review:** [Model Switchboard](https://github.com/rvsin8/nlp-model-selection-bart-t5/tree/ux/model-compare-dec21) — archived router-versus-majority comparison; does not establish better summaries. Review commit `38fe8f6c`. This is a separate branch; the default source and any hosted release are not replaced.
+
 This project explores NLP-based model selection by framing the choice between BART and T5 as a supervised classification problem.
 
 Using a dataset of cleaned text narratives labeled by which model performed better downstream, I built an end-to-end pipeline to learn textual patterns associated with model performance. 
