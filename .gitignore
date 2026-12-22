@@ -21,3 +21,7 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# Local dataset and run outputs
+data/
+repro/results/

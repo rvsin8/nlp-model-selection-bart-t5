@@ -1,11 +1,12 @@
-> **Current review:** [Model Switchboard](https://github.com/rvsin8/nlp-model-selection-bart-t5/tree/ux/model-compare-dec21) — archived router-versus-majority comparison; does not establish better summaries. Review commit `38fe8f6c`. This is a separate branch; the default source and any hosted release are not replaced.
+# BART vs T5: text-based model routing
 
-This project explores NLP-based model selection by framing the choice between BART and T5 as a supervised classification problem.
+I explored whether the wording of a product narrative provides enough information to predict the BART-or-T5 label selected by a previous evaluation pipeline. The model is deliberately small: English TF-IDF unigrams/bigrams and logistic regression, with a seeded stratified split.
 
-Using a dataset of cleaned text narratives labeled by which model performed better downstream, I built an end-to-end pipeline to learn textual patterns associated with model performance. 
+**Reproducibility update:** A public provider export was recovered and the experiment was rerun locally. It matches the archived notebook's 5,010 × 12 shape, 5,007 eligible rows and exact validation accuracy (59.58%). The majority-label control is 50.50% on the same 1,002 validation rows. A different source dataset ID prevents claiming that the old input bytes are identical. This is a routing-label experiment, not evidence that one model actually generates better summaries.
 
-The workflow includes label encoding, train/validation splitting with stratification, TF-IDF feature extraction using unigrams and bigrams and training a logistic regression classifier within a scikit-learn pipeline. 
+- [Dataset source, reproducibility commands and limits](repro/DATA.md)
+- [Rerun aggregate results](repro/recovery-result.json)
+- [Original workflow notebook](model_selection_bart_vs_t5.ipynb)
+- [Archived interactive comparison](https://github.com/rvsin8/nlp-model-selection-bart-t5/tree/ux/model-compare-dec21)
 
-The model achieves ~60% accuracy on a balanced validation set, outperforming random baseline and demonstrating that text-level signals alone can inform model routing decisions. 
-
-While no deep learning models were trained or fine-tuned, this project reflects a real-world approach to optimizing LLM usage based on input characteristics rather than static model choice.
+The public compatible input is downloaded from its provider and checked against an exact digest. Raw data, private source files and model artifacts are not bundled. The revised notebook accepts a local input path and fails clearly if data are missing.
