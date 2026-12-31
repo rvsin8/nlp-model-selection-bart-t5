@@ -77,12 +77,23 @@ def interval(diff, groups):
     return [float(x) for x in np.quantile(values, [.025, .975])]
 
 
+def stable_features(training, limit=20_000):
+    """Resolve term-frequency ties lexically before computing training IDF."""
+    options = dict(ngram_range=(1, 2), stop_words="english")
+    analyze = TfidfVectorizer(**options).build_analyzer()
+    counts = Counter(term for text in training for term in analyze(text))
+    selected = sorted(counts, key=lambda term: (-counts[term], term))[:limit]
+    vocabulary = {term:i for i, term in enumerate(sorted(selected))}
+    return TfidfVectorizer(**options, vocabulary=vocabulary)
+
+
 def trial(frame, labels, groups):
     text = frame.cleaned_narrative.to_numpy()
     lengths = np.array([[len(t), len(words(t))] for t in text])
     fold = np.full(len(text), -1)
     predictions = {k: np.full(len(text), -1) for k in
                    ("tfidf", "training_majority", "length_only", "shuffled_train_labels")}
+    vocabularies = []
     splits = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
     for k, (train, test) in enumerate(splits.split(text, labels, groups)):
         if (np.intersect1d(groups[train], groups[test]).size or (fold[test] >= 0).any()
@@ -90,9 +101,10 @@ def trial(frame, labels, groups):
             raise ValueError("Invalid held-out fold")
         fold[test] = k
         y = labels[train]
-        features = TfidfVectorizer(max_features=20000, ngram_range=(1, 2), stop_words="english")
+        features = stable_features(text[train])
         x = features.fit_transform(text[train])
         holdout = features.transform(text[test])
+        vocabularies.append(sha256(json.dumps(features.vocabulary_, sort_keys=True).encode()).hexdigest())
         for key, target in (("tfidf", y),
                             ("shuffled_train_labels", np.random.default_rng(100 + k).permutation(y))):
             model = LogisticRegression(max_iter=1000).fit(x, target)
@@ -105,6 +117,7 @@ def trial(frame, labels, groups):
     correct = {k: (p == labels).astype(int) for k, p in predictions.items()}
     gain = correct["tfidf"] - correct["training_majority"]
     return {
+        "vocabulary_sha256": vocabularies,
         "fold_counts": np.bincount(fold).tolist(),
         "fold_sha256": sha256(fold.astype("u1").tobytes()).hexdigest(),
         "correct_rows": {k:int(v.sum()) for k,v in correct.items()},

@@ -10,13 +10,21 @@ The stratified five-fold split uses seed 42. Each narrative receives one held-ou
 
 | Method | Correct out of 5,007 | Accuracy |
 | --- | ---: | ---: |
-| Narrative TF-IDF | 3,004 | 60.00% |
+| Narrative TF-IDF | 3,007 | 60.06% |
 | Length only | 2,607 | 52.07% |
 | Training majority | 2,527 | 50.47% |
-| Shuffled training labels | 2,473 | 49.39% |
+| Shuffled training labels | 2,472 | 49.37% |
 
-The paired difference from majority was **+9.53 percentage points**. The 95% percentile interval was **+7.67 to +11.45 points**, resampling whole groups with replacement 5,000 times using seed 9071 and recomputing the row-weighted contrast. This conditions on fitted predictions. Training and split variability remain unmeasured. The earlier 59.58% used a single split, so the difference between the two accuracy estimates cannot measure leakage.
+The paired difference from majority was **+9.59 percentage points**. The 95% percentile interval was **+7.72 to +11.51 points**, resampling whole groups with replacement 5,000 times using seed 9071 and recomputing the row-weighted contrast. This conditions on fitted predictions. Training and split variability remain unmeasured. The earlier 59.58% used a single split, so the difference between the two accuracy estimates cannot measure leakage.
 
-The router missed 2,003 provider labels. These results apply to one export in one product category. Neither generator was run here. The study cannot determine whether choosing either model improves summary quality.
+The router missed 2,000 provider labels. These results apply to one export in one product category. Neither generator was run here. The study cannot determine whether choosing either model improves summary quality.
 
 [Grouped aggregates and split fingerprint](grouped-result.json) · [Code](grouped.py)
+
+## Portability check
+
+On this export, equal token frequencies at the 20,000-feature cutoff matter. With NumPy CPU features varied, the original method produced [597](recovery-result.json) or [598](legacy-cpu.json) correct predictions on exactly the same 1,002-row split. The preliminary grouped run scored 3,004 both ways but differed on the [confusion counts](grouped-before-tiebreak.json) and [permutation control](grouped-cpu.json). Both earlier grouped outputs are retained.
+
+The final grouped method ranks training terms by descending count and resolves ties lexicographically. It then fixes the vocabulary before fitting IDF. The 3,007 result and five vocabulary digests matched both on the default runtime and with `NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512_SKX,AVX2,FMA3` on x86. This portability change followed the first run. The three extra correct labels are descriptive. They provide no evidence that the revised method generalizes better.
+
+The verifier requires an exact match to the one fixed grouped report and one of the two documented legacy reports. It prints which legacy version was observed. New variations must be investigated.

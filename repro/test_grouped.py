@@ -1,7 +1,7 @@
 import unittest
 import pandas as pd
 import numpy as np
-from .grouped import components, interval, trial
+from .grouped import components, interval, trial, stable_features
 
 
 def fixture(names, texts, ids=None):
@@ -11,6 +11,12 @@ def fixture(names, texts, ids=None):
 
 
 class GroupTests(unittest.TestCase):
+    def test_training_frequency_ties_use_lexical_order(self):
+        for rows in (["zulu", "alpha", "fox", "fox"], ["fox", "zulu", "fox", "alpha"]):
+            model = stable_features(rows, limit=2)
+            self.assertEqual(model.vocabulary, {"alpha":0, "fox":1})
+            self.assertEqual(model.fit(rows).transform(["zulu unseen"]).nnz, 0)
+
     def test_transitive_product_and_text_matches(self):
         frame = fixture(["A","a!","B","C","D"], ["x","y","z","Z.","other"], [1,2,2,3,4])
         groups, _ = components(frame)

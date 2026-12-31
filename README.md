@@ -4,7 +4,7 @@ I explored whether the wording of a product narrative provides enough informatio
 
 ## Product-grouped follow-up
 
-**3,004 correct labels out of 5,007 (60.00%)** across five held-out folds. The training-majority control got 50.47%. Of 1,002 validation rows in the earlier split, 130 shared a product group with training data. Keeping groups together leaves a useful signal for predicting the supplied labels, with 2,003 mistakes.
+**3,007 correct labels out of 5,007 (60.06%)** across five held-out folds. The training-majority control got 50.47%. Of 1,002 validation rows in the earlier split, 130 shared a product group with training data. Keeping groups together leaves a useful signal for predicting the supplied labels, with 2,000 mistakes.
 
 [Methods, baselines and uncertainty](repro/GROUPS.md) · [Aggregate results](repro/grouped-result.json)
 
@@ -18,7 +18,9 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -m repro.verify
 
 ## Original split
 
-**Reproducibility update:** A public provider export was recovered and the experiment was rerun locally. It matches the archived notebook's 5,010 × 12 shape, 5,007 eligible rows and exact validation accuracy (59.58%). The majority-label control is 50.50% on the same 1,002 validation rows. A different source dataset ID prevents claiming that the old input bytes are identical. This is a routing-label experiment, not evidence that one model actually generates better summaries.
+The original vocabulary cutoff is CPU sensitive. A [second execution](repro/legacy-cpu.json) matched the same input and split but got 59.68%. The grouped follow-up uses an explicit lexical tie break.
+
+**Reproducibility update** A public provider export was recovered and the experiment was rerun locally. It matches the archived notebook's 5,010 × 12 shape, 5,007 eligible rows and exact validation accuracy (59.58%). The majority-label control is 50.50% on the same 1,002 validation rows. A different source dataset ID prevents claiming that the old input bytes are identical. This is a routing-label experiment, not evidence that one model actually generates better summaries.
 
 - [Dataset source, reproducibility commands and limits](repro/DATA.md)
 - [Rerun aggregate results](repro/recovery-result.json)

@@ -1,0 +1,60 @@
+{
+  "input_sha256": "9929d1db0e3de3baa70f24227aa35bff9ae7cdd8a1cb1cc9f1f817a890af3383",
+  "raw_shape": [
+    5010,
+    12
+  ],
+  "eligible_rows": 5007,
+  "label_counts": {
+    "BART": 2480,
+    "T5": 2527
+  },
+  "train_rows": 4005,
+  "validation_rows": 1002,
+  "validation_accuracy": 0.5968063872255489,
+  "majority_baseline_accuracy": 0.5049900199600799,
+  "confusion_matrix_BART_T5": [
+    [
+      284,
+      212
+    ],
+    [
+      192,
+      314
+    ]
+  ],
+  "classification_report": {
+    "BART": {
+      "precision": 0.5966386554621849,
+      "recall": 0.5725806451612904,
+      "f1-score": 0.5843621399176955,
+      "support": 496.0
+    },
+    "T5": {
+      "precision": 0.596958174904943,
+      "recall": 0.6205533596837944,
+      "f1-score": 0.6085271317829457,
+      "support": 506.0
+    },
+    "accuracy": 0.5968063872255489,
+    "macro avg": {
+      "precision": 0.5967984151835639,
+      "recall": 0.5965670024225425,
+      "f1-score": 0.5964446358503206,
+      "support": 1002.0
+    },
+    "weighted avg": {
+      "precision": 0.5968000095919609,
+      "recall": 0.5968063872255489,
+      "f1-score": 0.5965652196420634,
+      "support": 1002.0
+    }
+  },
+  "validation_index_sha256": "088e0ed9da7dcfa99640f5b84aa69f3b6ad2b5a137bb14f00ed0356626572505",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "scope": "Routing labels only; no generated-summary quality evidence."
+}
