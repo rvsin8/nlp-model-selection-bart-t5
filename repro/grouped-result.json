@@ -1,0 +1,53 @@
+{
+  "source_sha256": "9929d1db0e3de3baa70f24227aa35bff9ae7cdd8a1cb1cc9f1f817a890af3383",
+  "rows": 5007,
+  "groups": 4592,
+  "largest_group": 7,
+  "matches": {
+    "asin": 30,
+    "name": 415
+  },
+  "original_validation_rows_with_training_group": 130,
+  "vocabulary_sha256": [
+    "f91a316ac5535db63d68ba3eaf9f834e5a075c1e0f3822fefff9e70a46f13c33",
+    "24ca2ec41d3bd36763ee34794b4c3c276f8eab496009c75be388968755735e46",
+    "bdd5778d9b9b64a61ef4544983db878b1a0f5fc454c1b5f80aadda111abb1133",
+    "0c760c879f47dc09c64522f5b3520daf79b0a4711d484d6401685fb82937754a",
+    "07e2910521dd3c7658a7091b803453ab8a52038cb93b4978613bc1a934b9c450"
+  ],
+  "fold_counts": [
+    1002,
+    1002,
+    1000,
+    1002,
+    1001
+  ],
+  "fold_sha256": "f11e523cf32ef878df6e9c529950546cd4cf5c858e399a89ad7c7d06a93c09e6",
+  "correct_rows": {
+    "tfidf": 3007,
+    "training_majority": 2527,
+    "length_only": 2607,
+    "shuffled_train_labels": 2472
+  },
+  "accuracy": {
+    "tfidf": 0.6005592170960655,
+    "training_majority": 0.5046934291991212,
+    "length_only": 0.5206710605152786,
+    "shuffled_train_labels": 0.493708807669263
+  },
+  "tfidf_minus_majority": 0.09586578789694428,
+  "group_bootstrap_95": [
+    0.07723246176990506,
+    0.11506390775062057
+  ],
+  "confusion_BART_T5": [
+    [
+      1439,
+      1041
+    ],
+    [
+      959,
+      1568
+    ]
+  ]
+}

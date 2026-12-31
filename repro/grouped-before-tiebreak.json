@@ -1,0 +1,46 @@
+{
+  "source_sha256": "9929d1db0e3de3baa70f24227aa35bff9ae7cdd8a1cb1cc9f1f817a890af3383",
+  "rows": 5007,
+  "groups": 4592,
+  "largest_group": 7,
+  "matches": {
+    "asin": 30,
+    "name": 415
+  },
+  "original_validation_rows_with_training_group": 130,
+  "fold_counts": [
+    1002,
+    1002,
+    1000,
+    1002,
+    1001
+  ],
+  "fold_sha256": "f11e523cf32ef878df6e9c529950546cd4cf5c858e399a89ad7c7d06a93c09e6",
+  "correct_rows": {
+    "tfidf": 3004,
+    "training_majority": 2527,
+    "length_only": 2607,
+    "shuffled_train_labels": 2473
+  },
+  "accuracy": {
+    "tfidf": 0.5999600559217096,
+    "training_majority": 0.5046934291991212,
+    "length_only": 0.5206710605152786,
+    "shuffled_train_labels": 0.493908528060715
+  },
+  "tfidf_minus_majority": 0.09526662672258837,
+  "group_bootstrap_95": [
+    0.07672153783106647,
+    0.11445518622436074
+  ],
+  "confusion_BART_T5": [
+    [
+      1439,
+      1041
+    ],
+    [
+      962,
+      1565
+    ]
+  ]
+}
